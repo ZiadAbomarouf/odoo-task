@@ -1,0 +1,56 @@
+<odoo>
+    <record id="tasks_view_form" model="ir.ui.view">
+        <field name="name">tasks form</field>
+        <field name="model">task</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <group>
+
+                        <field name="name"/>
+                        <field name="state"/>
+                        <field name="assignment" />
+                        <field name="active" />
+
+
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+
+    </record>
+
+    <record id="tasks_view_tree" model="ir.ui.view">
+        <field name="name">tasks tree</field>
+        <field name="model">task</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="assignment" />
+                <field name="active" />
+
+            </tree>
+
+        </field>
+
+    </record>
+    <record id="tasks_action" model="ir.actions.act_window">
+            <field name="name">tasks action</field>
+            <field name="res_model">task</field>
+        <field name="view_mode">tree,form</field>
+
+    </record>
+
+
+
+    <menuitem
+        id="tasks_menu_item"
+        name="tasks"
+        parent="tasks_menu"
+        action="tasks_action"
+
+    />
+    </odoo>
